@@ -16,6 +16,7 @@ export default function LoginForm() {
   const searchParms = useSearchParams();
   const signup = searchParms.get("signup");
   const signupEmail = searchParms.get("email");
+  const resetSuccess = searchParms.get("reset") === "success";
 
   useEffect(() => {
     if (signup === "success" && signupEmail) setEmail(signupEmail);
@@ -32,6 +33,10 @@ export default function LoginForm() {
           <div>
             {signup === "success" && (
               <div>회원가입이 정상적으로 완료되었습니다.</div>
+            )}
+
+            {resetSuccess && (
+              <div>비밀번호가 변경되었습니다. 새 비밀번호로 로그인해주세요.</div>
             )}
 
             <div>
@@ -63,6 +68,14 @@ export default function LoginForm() {
                 required
                 minLength={6}
               />
+            </div>
+            <div className="text-right text-sm">
+              <Link
+                href="/forgot-password"
+                className="text-gray-400 hover:text-white"
+              >
+                비밀번호를 잊으셨나요?
+              </Link>
             </div>
             <div className="flex justify-between items-baseline mt-4 text-sm">
               <div>
